@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Resume Analysis Report</h1>
+
+        
+
+    </div>
+
+    <!-- Summary Cards -->
+
+    <div class="summary-grid">
+
+        <div class="card">
+            <h3>ATS Score</h3>
+            <h2>{{ ats_score }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Job Match</h3>
+            <h2>{{ match_percentage }}%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Rating</h3>
+            <h2>{{ rating }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Recommended Role</h3>
+            <h2>{{ recommended_job }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Skills -->
+
+    <section>
+
+        <h2>Detected Skills</h2>
+
+        <div class="badges">
+
+            {% for skill in skills %}
+                <span class="badge">{{ skill }}</span>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Missing Skills -->
+
+    <section>
+
+        <h2>Missing Skills</h2>
+
+        <div class="badges">
+
+            {% for skill in missing_skills %}
+                <span class="badge badge-light">{{ skill }}</span>
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Feedback -->
+
+    <section>
+
+        <h2>Resume Feedback</h2>
+
+        <ul class="feedback">
+
+            {% for item in feedback %}
+                <li>{{ item }}</li>
+            {% endfor %}
+
+        </ul>
+
+    </section>
+
+    <!-- Resume -->
+
+    <section>
+
+        <h2>Extracted Resume</h2>
+
+        <div class="resume-box">
+
+            <pre>{{ resume_text }}</pre>
+
+        </div>
+
+    </section>
+
+    <div class="buttons">
+
+        <a href="/">
+            <button>Upload Another</button>
+        </a>
+
+        <a href="/dashboard">
+            <button>Dashboard</button>
+        </a>
+
+        <a href="{{ url_for('static', filename='Resume_Report.pdf') }}" download>
+            <button>Download Report</button>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

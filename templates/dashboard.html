@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Recruiter Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Recruiter Dashboard</h1>
+
+    <h3>Total Candidates: {{ total_candidates }}</h3>
+
+    <h3>Average ATS Score: {{ average_score }}%</h3>
+
+    <br>
+
+    <!-- Search Form -->
+
+    <form action="/search" method="GET">
+
+        <input
+            type="text"
+            name="skill"
+            placeholder="Search by Skill (Example: Python)"
+            required>
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <br><br>
+
+    {% if resumes %}
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Resume</th>
+            <th>ATS Score</th>
+            <th>Match %</th>
+            <th>Skills</th>
+
+        </tr>
+
+        {% for resume in resumes %}
+
+        <tr>
+
+            <td>{{ resume[0] }}</td>
+
+            <td>{{ resume[1] }}</td>
+
+            <td>{{ resume[2] }}%</td>
+
+            <td>{{ resume[3] }}%</td>
+
+            <td>{{ resume[4] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <h3>No resumes found.</h3>
+
+    {% endif %}
+
+    <br><br>
+
+    <a href="/">
+        <button>Back to Home</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

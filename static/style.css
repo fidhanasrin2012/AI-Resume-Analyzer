@@ -1,0 +1,587 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+
+body{
+
+    background:
+    radial-gradient(circle at top left,#102a43,transparent 40%),
+    radial-gradient(circle at bottom right,#1e3a5f,transparent 35%),
+    linear-gradient(135deg,#000000,#050816,#081426,#020617);
+
+    min-height:100vh;
+    color:white;
+    padding:40px;
+
+}
+
+
+/* MAIN CONTAINER */
+
+.container{
+
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+
+    background:rgba(15,23,42,.95);
+
+    border:1px solid #263449;
+
+    border-radius:20px;
+
+    padding:40px;
+
+    box-shadow:
+    0 20px 70px rgba(0,0,0,.6);
+
+    animation:fadeIn .8s ease;
+
+}
+
+
+
+/* MAIN TITLE */
+
+h1{
+
+    font-size:48px;
+
+    font-weight:800;
+
+    color:white;
+
+    margin-bottom:40px;
+
+    letter-spacing:.5px;
+
+}
+
+
+
+/* HEADINGS */
+
+h2{
+
+    color:white;
+
+    font-size:28px;
+
+    margin:35px 0 20px;
+
+}
+
+
+h3{
+
+    color:#a1a1aa;
+
+}
+
+
+
+/* SUMMARY GRID */
+
+.summary-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:22px;
+
+}
+
+
+
+/* RESULT CARDS */
+
+.card{
+
+    background:#1f2937;
+
+    border:1px solid #374151;
+
+    border-radius:16px;
+
+    padding:25px;
+
+    min-height:170px;
+
+    transition:.35s;
+
+}
+
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    background:#273449;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.5);
+
+}
+
+
+
+.card h3{
+
+    font-size:18px;
+
+    margin-bottom:15px;
+
+}
+
+
+.card h2{
+
+    font-size:26px;
+
+    font-weight:700;
+
+}
+
+
+
+/* SMALL SCORE VALUES */
+
+.score-box,
+.rating-box,
+.job-box{
+
+    width:260px;
+
+    margin:20px auto;
+
+    padding:18px;
+
+    background:#252525;
+
+    border:1px solid #4b5563;
+
+    border-radius:14px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+
+
+/* RESUME VIEWER */
+
+.resume-box{
+
+    background:#111827;
+
+    border:1px solid #374151;
+
+    border-radius:16px;
+
+    padding:25px;
+
+    max-height:450px;
+
+    overflow:auto;
+
+    margin-top:20px;
+
+    transition:.3s;
+
+}
+
+
+.resume-box:hover{
+
+    border-color:#64748b;
+
+}
+
+
+.resume-box pre{
+
+    white-space:pre-wrap;
+
+    color:#e5e7eb;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    font-family:Consolas,monospace;
+
+}
+
+
+
+/* SKILLS */
+
+.badges{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:15px;
+
+}
+
+
+.badge,
+.badge-light{
+
+    background:#4b5563;
+
+    color:white;
+
+    padding:9px 17px;
+
+    border-radius:25px;
+
+    font-size:14px;
+
+    transition:.3s;
+
+}
+
+
+.badge:hover,
+.badge-light:hover{
+
+    background:#6b7280;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* LISTS */
+
+ul{
+
+    list-style:none;
+
+}
+
+
+ul li{
+
+    background:#1f2937;
+
+    padding:15px;
+
+    margin:10px 0;
+
+    border-left:4px solid #64748b;
+
+    border-radius:8px;
+
+}
+
+
+
+/* INPUT */
+
+input,
+textarea{
+
+    width:100%;
+
+    background:#111827;
+
+    color:white;
+
+    border:1px solid #374151;
+
+    border-radius:10px;
+
+    padding:15px;
+
+}
+
+
+input:focus,
+textarea:focus{
+
+    outline:none;
+
+    border-color:#94a3b8;
+
+}
+
+
+
+/* BUTTONS */
+
+button{
+
+    background:#4b5563;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+button:hover{
+
+    background:#6b7280;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/* BUTTON AREA */
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+    margin-top:35px;
+
+}
+
+
+
+/* TABLE */
+
+table{
+
+    width:100%;
+
+    margin-top:30px;
+
+    border-collapse:collapse;
+
+    background:#111827;
+
+    border-radius:15px;
+
+    overflow:hidden;
+
+}
+
+
+table th{
+
+    background:#374151;
+
+    padding:16px;
+
+    color:white;
+
+}
+
+
+table td{
+
+    padding:15px;
+
+    color:#e5e7eb;
+
+    border-bottom:1px solid #374151;
+
+}
+
+
+
+table tr:hover{
+
+    background:#1f2937;
+
+}
+
+
+
+/* SECTION */
+
+section{
+
+    margin-top:40px;
+
+}
+
+
+section h2{
+
+    border-bottom:1px solid #374151;
+
+    padding-bottom:12px;
+
+}
+
+
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+
+::-webkit-scrollbar-track{
+
+    background:#020617;
+
+}
+
+
+::-webkit-scrollbar-thumb{
+
+    background:#4b5563;
+
+    border-radius:20px;
+
+}
+
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#9ca3af;
+
+}
+
+
+
+/* ANIMATION */
+
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+.card,
+.resume-box,
+.score-box,
+.rating-box,
+.job-box{
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.35);
+
+}
+
+
+
+/* RESPONSIVE */
+
+
+@media(max-width:1200px){
+
+.summary-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+
+
+@media(max-width:700px){
+
+
+body{
+
+padding:20px;
+
+}
+
+
+.container{
+
+padding:25px;
+
+}
+
+
+h1{
+
+font-size:34px;
+
+}
+
+
+.summary-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+.buttons{
+
+flex-direction:column;
+
+}
+
+
+button{
+
+width:100%;
+
+}
+
+
+table{
+
+display:block;
+
+overflow-x:auto;
+
+}
+
+}
